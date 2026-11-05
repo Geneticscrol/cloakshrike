@@ -1,0 +1,19 @@
+dependencies:
+  esp_wireguard:
+    component_hash: d6a3aefc76c1f5bd802ae2fdea07ce89206e0a14ae87b2ce289a3389ce99645a
+    dependencies: []
+    source:
+      git: https://github.com/martin-ger/esp_wireguard_idf_5.5.x.git
+      path: .
+      type: git
+    version: 02a24fad29365db09e0088df2f8c4414632fe35a
+  idf:
+    source:
+      type: idf
+    version: 5.5.1
+direct_dependencies:
+- esp_wireguard
+- idf
+manifest_hash: aa5bc9a54d03662ac1b2f2801aa8fa4b9879f79dad41e0808b316f734c646ec7
+target: esp32s3
+version: 2.0.0

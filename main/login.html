@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrike-Fi login</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: #101418; color: #e8eef4; }
+  main { max-width: 32rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+  h1 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1rem; margin: 0 0 .6rem; }
+  p, li { color: #b7c3ce; }
+  section { background: #1b232c; border-radius: 12px; padding: .9rem; margin: .8rem 0; }
+  label { display: block; margin: .55rem 0 .2rem; font-size: .9rem; }
+  input, textarea, select, button { width: 100%; box-sizing: border-box; font: inherit; border-radius: 8px; border: 1px solid #33404c; background: #0e141a; color: inherit; padding: .7rem; }
+  textarea { min-height: 9rem; }
+  button { background: #d7e36a; color: #17200a; border: 0; font-weight: 650; margin-top: .7rem; }
+  button.warn { background: #f0a202; }
+  button.danger { background: #e15a4a; color: #fff; }
+  .row { display: flex; gap: .6rem; align-items: center; }
+  .row input { width: auto; }
+  #status { white-space: pre-wrap; font: .9rem/1.45 ui-monospace, monospace; margin: 0; }
+  .hint { font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shrike-Fi</h1>
+  <section>
+    <h2>Log in</h2>
+    <p class="hint">Enter the admin password set on first boot. After 5 wrong tries the router makes you wait, starting at 30 seconds. Forgot it? Hold BOOT for 5 seconds to factory reset.</p>
+    <form method="post" action="/api/login">
+      <label for="pw">Admin password</label>
+      <input id="pw" name="password" type="password" required maxlength="64" autocomplete="current-password" autofocus>
+      <button type="submit">Log in</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 720" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="920" height="720" fill="#f6f3ee"/>
+  <text x="28" y="36" font-size="22" font-weight="700" fill="#1c1916">DNS question, one name at a time</text>
+  <text x="28" y="58" font-size="13" fill="#5c564e">UDP query to port 53. The router never forwards a name it has decided to block.</text>
+
+  <g font-size="14" fill="#1c1916">
+    <rect x="290" y="80" width="340" height="46" rx="10" fill="#1c1916"/>
+    <text x="460" y="109" text-anchor="middle" fill="#f6f3ee" font-weight="700">Read QNAME from the DNS question</text>
+
+    <rect x="290" y="150" width="340" height="46" rx="10" fill="#fff" stroke="#1c1916"/>
+    <text x="460" y="178" text-anchor="middle">Uplink SSID saved?</text>
+
+    <rect x="40" y="230" width="250" height="70" rx="10" fill="#ffedd5" stroke="#9a3412"/>
+    <text x="165" y="258" text-anchor="middle" font-weight="700" fill="#9a3412">Hijack</text>
+    <text x="165" y="280" text-anchor="middle" font-size="12" fill="#7c2d12">A answer is 192.168.4.1</text>
+
+    <rect x="330" y="230" width="260" height="46" rx="10" fill="#fff" stroke="#1c1916"/>
+    <text x="460" y="258" text-anchor="middle">Custom allow wins?</text>
+
+    <rect x="640" y="230" width="240" height="46" rx="10" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="760" y="258" text-anchor="middle" fill="#0f766e" font-weight="700">Forward</text>
+
+    <rect x="330" y="310" width="260" height="46" rx="10" fill="#fff" stroke="#1c1916"/>
+    <text x="460" y="338" text-anchor="middle">Custom block?</text>
+
+    <rect x="640" y="300" width="240" height="66" rx="10" fill="#991b1b"/>
+    <text x="760" y="328" text-anchor="middle" fill="#fff" font-weight="700">Sinkhole</text>
+    <text x="760" y="348" text-anchor="middle" fill="#fecaca" font-size="12">A is 0.0.0.0, AAAA is ::</text>
+
+    <rect x="330" y="390" width="260" height="46" rx="10" fill="#fff" stroke="#1c1916"/>
+    <text x="460" y="418" text-anchor="middle">Built-in list enabled?</text>
+
+    <rect x="330" y="470" width="260" height="56" rx="10" fill="#fff" stroke="#1c1916"/>
+    <text x="460" y="494" text-anchor="middle">Suffix match in flash?</text>
+    <text x="460" y="512" text-anchor="middle" font-size="12" fill="#5c564e">equal, or dot plus suffix</text>
+
+    <rect x="330" y="560" width="260" height="70" rx="10" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="460" y="590" text-anchor="middle" font-weight="700" fill="#0f766e">Forward upstream</text>
+    <text x="460" y="610" text-anchor="middle" font-size="12" fill="#115e59">8 slots, 3 second memory</text>
+  </g>
+  <text x="28" y="680" font-size="13" fill="#5c564e">Hijacks are not counted as blocked. A blocked name is pushed onto the eight-name recent list. DoH drops are a different counter.</text>
+  <text x="28" y="702" font-size="13" fill="#5c564e">When the tunnel is up, the upstream socket is bound to the WireGuard address so Proton DNS 10.x.0.1 is reachable.</text>
+</svg>

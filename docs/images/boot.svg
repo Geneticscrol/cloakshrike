@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="760" height="640" fill="#f6f3ee"/>
+  <text x="28" y="36" font-size="22" font-weight="700" fill="#1c1916">app_main order</text>
+  <text x="28" y="58" font-size="13" fill="#5c564e">Each box is started before the next. The three tasks at the bottom run for the life of the boot.</text>
+  <g font-size="14">
+    <rect x="180" y="80" width="400" height="40" rx="8" fill="#1c1916"/>
+    <text x="380" y="106" text-anchor="middle" fill="#f6f3ee">shrike_filter_keep, so the DoH object is linked</text>
+    <rect x="180" y="132" width="400" height="40" rx="8" fill="#fff" stroke="#1c1916"/>
+    <text x="380" y="158" text-anchor="middle" fill="#1c1916">NVS init. Erase only if the partition is unusable</text>
+    <rect x="180" y="184" width="400" height="40" rx="8" fill="#fff" stroke="#1c1916"/>
+    <text x="380" y="210" text-anchor="middle" fill="#1c1916">Load namespace shrike, or factory defaults</text>
+    <rect x="180" y="236" width="400" height="40" rx="8" fill="#fff" stroke="#1c1916"/>
+    <text x="380" y="262" text-anchor="middle" fill="#1c1916">Status, netif, default event loop</text>
+    <rect x="180" y="288" width="400" height="40" rx="8" fill="#ffedd5" stroke="#9a3412"/>
+    <text x="380" y="314" text-anchor="middle" fill="#9a3412">Wi-Fi AP+STA, DHCP DNS offer, power save off</text>
+    <rect x="180" y="340" width="400" height="40" rx="8" fill="#fef3c7" stroke="#a16207"/>
+    <text x="380" y="366" text-anchor="middle" fill="#a16207">DNS task on UDP/53</text>
+    <rect x="180" y="392" width="400" height="40" rx="8" fill="#fff" stroke="#1c1916"/>
+    <text x="380" y="418" text-anchor="middle" fill="#1c1916">HTTP dashboard on port 80</text>
+    <rect x="180" y="444" width="400" height="40" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="380" y="470" text-anchor="middle" fill="#0f766e">WireGuard task, idle until the station has an IP</text>
+    <rect x="180" y="496" width="400" height="40" rx="8" fill="#fff" stroke="#1c1916"/>
+    <text x="380" y="522" text-anchor="middle" fill="#1c1916">Probe SSD1306. Missing panel is fine</text>
+    <rect x="80" y="560" width="180" height="48" rx="8" fill="#1c1916"/>
+    <text x="170" y="590" text-anchor="middle" fill="#f6f3ee">LED GPIO21</text>
+    <rect x="290" y="560" width="180" height="48" rx="8" fill="#1c1916"/>
+    <text x="380" y="590" text-anchor="middle" fill="#f6f3ee">BOOT GPIO0</text>
+    <rect x="500" y="560" width="180" height="48" rx="8" fill="#1c1916"/>
+    <text x="590" y="590" text-anchor="middle" fill="#f6f3ee">Heartbeat 30 s</text>
+  </g>
+</svg>

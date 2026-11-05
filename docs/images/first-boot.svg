@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="980" height="420" fill="#f6f3ee"/>
+  <text x="28" y="36" font-size="22" font-weight="700" fill="#1c1916">First hour with a new board</text>
+  <text x="28" y="58" font-size="13" fill="#5c564e">When the station SSID is empty, every A lookup is the portal. That is how a phone finds the page.</text>
+
+  <g font-size="13" fill="#1c1916">
+    <rect x="24" y="90" width="150" height="92" rx="12" fill="#1c1916"/>
+    <text x="99" y="128" text-anchor="middle" fill="#f6f3ee" font-weight="700">1. Flash</text>
+    <text x="99" y="152" text-anchor="middle" fill="#e4d8c8">USB-C, no BOOT</text>
+
+    <rect x="196" y="90" width="150" height="92" rx="12" fill="#fff" stroke="#1c1916"/>
+    <text x="271" y="124" text-anchor="middle" font-weight="700">2. Join</text>
+    <text x="271" y="146" text-anchor="middle">ShrikeFi</text>
+    <text x="271" y="166" text-anchor="middle">shrikevpn</text>
+
+    <rect x="368" y="90" width="150" height="92" rx="12" fill="#ffedd5" stroke="#9a3412"/>
+    <text x="443" y="124" text-anchor="middle" font-weight="700" fill="#9a3412">3. Portal</text>
+    <text x="443" y="146" text-anchor="middle" fill="#7c2d12">192.168.4.1</text>
+    <text x="443" y="166" text-anchor="middle" fill="#7c2d12">set admin password</text>
+
+    <rect x="540" y="90" width="150" height="92" rx="12" fill="#fff" stroke="#1c1916"/>
+    <text x="615" y="124" text-anchor="middle" font-weight="700">4. Uplink</text>
+    <text x="615" y="146" text-anchor="middle">2.4 GHz SSID</text>
+    <text x="615" y="166" text-anchor="middle">then reboot</text>
+
+    <rect x="712" y="90" width="150" height="92" rx="12" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="787" y="124" text-anchor="middle" font-weight="700" fill="#0f766e">5. Browse</text>
+    <text x="787" y="146" text-anchor="middle" fill="#115e59">NAT is on</text>
+    <text x="787" y="166" text-anchor="middle" fill="#115e59">ads sinkholed</text>
+
+    <rect x="196" y="230" width="490" height="92" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+    <text x="441" y="266" text-anchor="middle" font-weight="700" fill="#0f766e">6. Optional tunnel</text>
+    <text x="441" y="290" text-anchor="middle">Paste a WireGuard file. Leave the tunnel checkbox on. Save reboots.</text>
+  </g>
+  <text x="28" y="360" font-size="13" fill="#5c564e">Hold BOOT for about five seconds after the two-second boot delay to erase the shrike NVS namespace, admin password included.</text>
+  <text x="28" y="384" font-size="13" fill="#5c564e">Deep sleep is a dashboard action. The router does not sleep while the access point is up. BOOT wakes it.</text>
+</svg>

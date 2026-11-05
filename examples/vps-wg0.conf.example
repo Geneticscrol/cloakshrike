@@ -1,0 +1,17 @@
+# WireGuard server on the VPS. The interface name and the WAN device (eth0)
+# depend on the host. Enable forwarding:
+#   sysctl -w net.ipv4.ip_forward=1
+#
+# AllowedIPs is only the Shrike-Fi tunnel address. Phones stay behind NAT on
+# the router, so the VPS does not need 192.168.4.0/24.
+
+[Interface]
+Address = 10.8.0.1/24
+ListenPort = 51820
+PrivateKey = REPLACE_WITH_44_CHAR_SERVER_PRIVATE_KEY=
+PostUp = iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]
+PublicKey = REPLACE_WITH_44_CHAR_CLIENT_PUBLIC_KEY=
+AllowedIPs = 10.8.0.2/32

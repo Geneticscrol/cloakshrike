@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrike-Fi</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: #101418; color: #e8eef4; }
+  main { max-width: 32rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+  h1 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1rem; margin: 0 0 .6rem; }
+  p, li { color: #b7c3ce; }
+  section { background: #1b232c; border-radius: 12px; padding: .9rem; margin: .8rem 0; }
+  label { display: block; margin: .55rem 0 .2rem; font-size: .9rem; }
+  input, textarea, select, button { width: 100%; box-sizing: border-box; font: inherit; border-radius: 8px; border: 1px solid #33404c; background: #0e141a; color: inherit; padding: .7rem; }
+  textarea { min-height: 9rem; }
+  button { background: #d7e36a; color: #17200a; border: 0; font-weight: 650; margin-top: .7rem; }
+  button.warn { background: #f0a202; }
+  button.danger { background: #e15a4a; color: #fff; }
+  .row { display: flex; gap: .6rem; align-items: center; }
+  .row input { width: auto; }
+  #status { white-space: pre-wrap; font: .9rem/1.45 ui-monospace, monospace; margin: 0; }
+  .hint { font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shrike-Fi</h1>
+  <p class="hint">Privacy router. Join <b>ShrikeFi</b> / <b>shrikevpn</b>, then open <b>http://192.168.4.1/</b>.</p>
+  <section>
+    <h2>Status</h2>
+    <p id="status">Open this page in a browser that can reach the router. Status refreshes on its own.</p>
+  </section>
+  <section>
+    <h2>Upstream Wi-Fi</h2>
+    <p class="hint">Hotel, home, or phone hotspot. Saving reboots the router.</p>
+    <form method="post" action="/api/wifi">
+      <label for="sta-ssid">Network name</label>
+      <input id="sta-ssid" name="ssid" required maxlength="32" autocomplete="off">
+      <label for="sta-pass">Password</label>
+      <input id="sta-pass" name="pass" type="password" maxlength="63" placeholder="leave empty for an open network" autocomplete="off">
+      <button type="submit">Save uplink</button>
+    </form>
+  </section>
+  <section>
+    <h2>This hotspot</h2>
+    <p class="hint">Password empty means an open network. 8 characters minimum otherwise. Saving reboots.</p>
+    <form method="post" action="/api/ap">
+      <label for="ap-ssid">Name</label>
+      <input id="ap-ssid" name="ssid" required maxlength="32" value="ShrikeFi">
+      <label for="ap-pass">Password</label>
+      <input id="ap-pass" name="pass" maxlength="63" placeholder="shrikevpn">
+      <button type="submit">Save hotspot</button>
+    </form>
+  </section>
+  <section>
+    <h2>WireGuard</h2>
+    <p class="hint">Paste one client config, including a Proton WireGuard download. IPv6 addresses and MTU lines are ignored. The tunnel checkbox must be on. Saving reboots.</p>
+    <form method="post" action="/api/wg">
+      <label class="row"><input type="checkbox" name="enabled" value="1" checked> Tunnel on</label>
+      <label for="wg">Client config</label>
+      <textarea id="wg" name="config" required placeholder="[Interface]&#10;PrivateKey = ...&#10;Address = 10.8.0.2/32&#10;&#10;[Peer]&#10;PublicKey = ...&#10;Endpoint = vpn.example.com:51820&#10;PersistentKeepalive = 25"></textarea>
+      <button type="submit">Save tunnel</button>
+    </form>
+  </section>
+  <section>
+    <h2>DNS and routing</h2>
+    <p class="hint">Unchecked boxes turn that feature off. Kill switch stops client internet while the VPN is down. The tunnel counts as down when the VPN server has not answered for the handshake timeout.</p>
+    <form method="post" action="/api/options">
+      <label class="row"><input id="block" type="checkbox" name="block" value="1" checked> Block ads and trackers</label>
+      <label class="row"><input id="kill" type="checkbox" name="kill" value="1" checked> Kill switch</label>
+      <label for="upstream">Upstream DNS</label>
+      <input id="upstream" name="upstream" value="1.1.1.1" inputmode="decimal" maxlength="15">
+      <label for="wg-timeout">VPN handshake timeout (seconds, 150 to 3600)</label>
+      <input id="wg-timeout" name="wg_timeout" value="180" inputmode="numeric" maxlength="4">
+      <button type="submit">Apply</button>
+    </form>
+  </section>
+  <section>
+    <h2>Custom domains</h2>
+    <p class="hint">16 names each. A leading dot or *.example.com blocks that suffix. Allow wins over block.</p>
+    <form method="post" action="/api/custom">
+      <label for="domain">Domain</label>
+      <input id="domain" name="domain" maxlength="63" placeholder="ads.example.com" autocomplete="off">
+      <label for="list">List</label>
+      <select id="list" name="list">
+        <option value="block">Block</option>
+        <option value="allow">Allow</option>
+      </select>
+      <label for="op">Action</label>
+      <select id="op" name="op">
+        <option value="add">Add</option>
+        <option value="clear">Clear this list</option>
+      </select>
+      <button type="submit">Update list</button>
+    </form>
+    <p id="lists" class="hint"></p>
+  </section>
+  <section>
+    <h2>Admin password</h2>
+    <p class="hint">Protects this dashboard. 8 to 64 characters. Changing it signs out every other browser.</p>
+    <form method="post" action="/api/admin">
+      <label for="cur-pw">Current password</label>
+      <input id="cur-pw" name="current" type="password" required maxlength="64" autocomplete="current-password">
+      <label for="new-pw">New password</label>
+      <input id="new-pw" name="new" type="password" required minlength="8" maxlength="64" autocomplete="new-password">
+      <button type="submit">Change password</button>
+    </form>
+    <form method="post" action="/api/logout"><button class="warn" type="submit">Log out</button></form>
+  </section>
+  <section>
+    <h2>Power</h2>
+    <form method="post" action="/api/reboot"><button type="submit">Reboot</button></form>
+    <form method="post" action="/api/sleep" onsubmit="return confirm('Sleep until the BOOT button is pressed?');">
+      <button class="warn" type="submit">Deep sleep</button>
+    </form>
+    <form method="post" action="/api/reset" onsubmit="return confirm('Erase Wi-Fi, WireGuard and the admin password?');">
+      <button class="danger" type="submit">Factory reset</button>
+    </form>
+    <p class="hint">Hold BOOT for 5 seconds while the router is running to factory reset. Deep sleep wakes on BOOT. The router does not sleep on its own.</p>
+  </section>
+</main>
+<script>
+async function refresh() {
+  try {
+    const res = await fetch('/api/status', {cache: 'no-store'});
+    if (res.status === 401) { location.reload(); return; }
+    const s = await res.json();
+    const lines = [
+      'Version ' + s.version,
+      'Hotspot ' + s.ap_ssid + (s.ap_locked ? ' (locked)' : ' (open)') + '  ' + s.ap_ip,
+      'Uplink ' + (s.sta_ssid || '(not set)') + (s.sta_got_ip ? '  ' + s.sta_ip + '  ' + s.rssi + ' dBm' : (s.sta_connected ? '  joining' : '')),
+      'Clients ' + s.clients + '   NAT ' + (s.napt ? 'on' : 'off'),
+      'VPN ' + (s.wg_up ? 'up' : (s.wg_enabled ? 'down' : 'off')) + (s.wg_endpoint ? '  ' + s.wg_endpoint + ':' + s.wg_port : ''),
+      s.wg_error ? 'VPN note ' + s.wg_error : '',
+      s.wg_up ? 'VPN last heard ' + (s.wg_age >= 0 ? s.wg_age + ' s ago' : 'not yet') + '  timeout ' + s.wg_timeout + ' s' : '',
+      'DNS block ' + (s.block_enabled ? 'on' : 'off') + '  ' + s.dns_blocked + ' blocked / ' + s.dns_queries + ' queries',
+      'Recent ' + ((s.dns_recent && s.dns_recent.length) ? s.dns_recent.join(', ') : '(none yet)'),
+      'Forwarded ' + s.dns_forwarded + '  failed ' + s.dns_failed + '  DoH dropped ' + s.dns_bypass + '  rules ' + s.block_rules,
+      'Kill switch ' + (s.kill_switch ? 'on' : 'off') + '  ' + s.fwd_killed + ' packets held  time ' + (s.time_synced ? 'synced' : 'not synced'),
+      'Inbound from uplink dropped ' + s.inbound_dropped,
+      'Free heap ' + s.heap + (s.oled ? '  OLED ok' : '')
+    ].filter(Boolean);
+    document.getElementById('status').textContent = lines.join('\n');
+    const block = document.getElementById('block');
+    const kill = document.getElementById('kill');
+    const dns = document.getElementById('upstream');
+    if (document.activeElement !== block) block.checked = !!s.block_enabled;
+    if (document.activeElement !== kill) kill.checked = !!s.kill_switch;
+    if (document.activeElement !== dns && s.upstream_dns) dns.value = s.upstream_dns;
+    const tmo = document.getElementById('wg-timeout');
+    if (document.activeElement !== tmo && s.wg_timeout) tmo.value = s.wg_timeout;
+    const lists = document.getElementById('lists');
+    const b = (s.custom_block || []).join(', ') || '(empty)';
+    const a = (s.custom_allow || []).join(', ') || '(empty)';
+    lists.textContent = 'Block: ' + b + '\nAllow: ' + a;
+  } catch (e) {
+    document.getElementById('status').textContent = 'Status will appear when this page is loaded from the router.';
+  }
+}
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>

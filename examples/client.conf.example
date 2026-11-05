@@ -1,0 +1,22 @@
+# WireGuard client for the Shrike-Fi. Paste this whole file into the dashboard.
+# Replace every REPLACE_ value. Keys are exactly 44 base64 characters.
+# Generate a real pair on the VPS:
+#   wg genkey | tee client.key | wg pubkey > client.pub
+#
+# Address is the address of this router inside the tunnel, not the phone LAN.
+# The router NATs phones to this address, so the VPS only routes this /32.
+# DNS here is used as the upstream resolver for names that are not blocked.
+# AllowedIPs is ignored by this firmware. Client traffic is always 0.0.0.0/0
+# once the tunnel is the default route. One peer only. IPv6 endpoints are rejected.
+
+[Interface]
+PrivateKey = REPLACE_WITH_44_CHAR_CLIENT_PRIVATE_KEY=
+Address = 10.8.0.2/32
+DNS = 1.1.1.1
+
+[Peer]
+PublicKey = REPLACE_WITH_44_CHAR_SERVER_PUBLIC_KEY=
+PresharedKey = REPLACE_OR_DELETE_THIS_LINE_44_CHARS_BASE64=
+Endpoint = vpn.example.com:51820
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25
