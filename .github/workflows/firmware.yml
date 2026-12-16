@@ -1,0 +1,84 @@
+# Build Cloakshrike on every push and pull request.
+# cloakshrike.bin is one merged ESP32-S3 image, flashed at offset 0x0.
+# Pushing a v* tag (for example v1.2.0) also attaches that file to a GitHub Release.
+
+name: Firmware
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Build with ESP-IDF v5.5.1
+        uses: espressif/esp-idf-ci-action@v1.2.0
+        with:
+          esp_idf_version: v5.5.1
+          target: esp32s3
+          path: "."
+          command: |
+            set -e
+            idf.py set-target esp32s3
+            idf.py build
+            idf.py merge-bin -o cloakshrike.bin
+            chmod -R a+rX build
+
+      - name: Check the merged image
+        run: |
+          magic=$(od -An -t u1 -N 1 build/cloakshrike.bin | tr -d " ")
+          test "$magic" = "233"
+          cmp -n 1 build/bootloader/bootloader.bin build/cloakshrike.bin
+          size=$(wc -c < build/cloakshrike.bin)
+          test "$size" -gt 0
+          test "$size" -le 4194304
+          echo "cloakshrike.bin ${size} bytes, flash at 0x0"
+          mkdir -p dist
+          cp build/cloakshrike.bin dist/cloakshrike.bin
+
+      - name: Upload cloakshrike.bin
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cloakshrike.bin
+          path: dist/cloakshrike.bin
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download cloakshrike.bin
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: cloakshrike.bin
+          path: dist
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bin=$(find dist -name cloakshrike.bin -type f)
+          test -n "$bin"
+          {
+            echo "Cloakshrike ${GITHUB_REF_NAME} for the Vicharak Shrike-Fi."
+            echo
+            echo "Flash cloakshrike.bin at offset 0x0. The chip is an ESP32-S3 with 4 MB of flash, DIO, 80 MHz. The file is the bootloader, the partition table, and the factory app in one image. Flashing it clears saved settings."
+          } > release-notes.txt
+          gh release create "${GITHUB_REF_NAME}" "$bin" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes-file release-notes.txt
