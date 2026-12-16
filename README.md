@@ -49,6 +49,27 @@ Cloakshrike is firmware that turns a [Vicharak Shrike-Fi](https://vicharak-in.gi
 
 Forgot the admin password? Hold BOOT for about 5 seconds to factory reset.
 
+## Releases and the web flasher
+
+GitHub Actions builds the firmware on every push and every pull request. The workflow is `.github/workflows/firmware.yml`. It pins ESP-IDF to the Docker image `espressif/idf:v5.5.1` and builds for `esp32s3`, the same version `dependencies.lock` records. Each run uploads one artifact, `cloakshrike.bin`.
+
+That file is a single image you flash at offset `0x0`. Inside it, the bootloader sits at `0x0`, the partition table at `0x8000`, and the factory app `shrike_vpn_router.bin` at `0x10000`. Those are the offsets `idf.py flash` uses on this board. The flash settings are the ones in `sdkconfig.defaults`: ESP32-S3, 4 MB, DIO, 80 MHz. The merge fills the gap between the partition table and the app with `0xFF`, and that gap is NVS, so flashing `cloakshrike.bin` clears the saved Wi-Fi settings and the admin password. `idf.py flash` leaves NVS alone because it writes the three pieces separately.
+
+Cut a release by tagging `main` after the change is merged, then pushing the tag:
+
+```sh
+git checkout main
+git pull
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+Use a tag that starts with `v` and a number, such as `v1.2.0`. A pushed `v*` tag runs the same build and attaches `cloakshrike.bin` to a GitHub Release with that tag name. Leave an existing tag where it is and cut the next number for the next release.
+
+To flash it from the browser, open the [ShrikeFi web flasher](https://github.com/Geneticscrol/shrikefi-webflasher) in Chrome or Edge, plug the board in with a USB-C data cable, choose the Cloakshrike preset, and click Flash. The image belongs at offset `0x0`. If the serial port does not appear, hold BOOT, tap reset, and release BOOT, then try again.
+
+The Cloakshrike preset in that repo does not name a release file yet. Until it looks for `cloakshrike.bin` at `0x0` on tags that start with `v` and a digit, the page will show the release as unmapped and will not download the bin.
+
 ## Documentation
 
 | Document | Contents |
@@ -112,6 +133,7 @@ main/status.c               live counters and state shared between tasks
 examples/client.conf.example   router-side WireGuard file template
 examples/vps-wg0.conf.example  server-side WireGuard file template
 scripts/flash.ps1           Windows build and flash helper
+.github/workflows/firmware.yml   ESP-IDF v5.5.1 build, cloakshrike.bin artifact, GitHub Release on a v* tag
 test/host/                  host unit tests (run.sh): form decoder, packet rules, rate limiter, peer age, JSON escaping
 docs/                       documentation and diagrams
 ```
