@@ -29,6 +29,9 @@ jobs:
           path: "."
           command: |
             set -e
+            # dependencies.lock recorded esp_wireguard after a checkout that
+            # stored CRLF line endings. Match that so the lock hash agrees.
+            git config --global core.autocrlf true
             idf.py set-target esp32s3
             idf.py build
             idf.py merge-bin -o cloakshrike.bin
